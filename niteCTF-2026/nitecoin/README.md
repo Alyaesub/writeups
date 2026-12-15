@@ -1,17 +1,17 @@
 # 📝 Write-up — Nitecoin
 
-|  |  |
-| --- | --- |
-| **CTF** | niteCTF 2026 |
-| **Catégorie** | Web3 / Blockchain (smart contract) |
-| **Difficulté** | 50 pts |
-| **Auteur du chall** | fudgesupreme |
-| **Date** | déc. 2026 |
-| **Flag** | `nite{...}` *(à compléter)* |
+|                     |                                    |
+| ------------------- | ---------------------------------- |
+| **CTF**             | niteCTF 2026                       |
+| **Catégorie**       | Web3 / Blockchain (smart contract) |
+| **Difficulté**      | 50 pts                             |
+| **Auteur du chall** | fudgesupreme                       |
+| **Date**            | déc. 2026                          |
+| **Flag**            | `nite{...}`                        |
 
 ## 1. Énoncé
 
-> *"Hello check out my flashloan service"*
+> _"Hello check out my flashloan service"_
 
 Un protocole de prêt DeFi (NITE token, Bridge, Vault, LendingPool, DEX). Condition de victoire :
 
@@ -59,20 +59,22 @@ receive() attaquant → Bridge.retryDelivery() → Bridge._deliver() → Vault.r
 ## 3. Résolution
 
 **Setup outillage (léger)**
+
 - Récupérer `RPC_URL`, `PRIVKEY`, `SETUP_CONTRACT_ADDR` depuis le lanceur d'instance.
 - Chain ID via le nœud :
-  ```bash
-  curl -X POST <RPC_URL> -H "Content-Type: application/json" \
-    -d '{"jsonrpc":"2.0","method":"eth_chainId","params":[],"id":1}'
-  # → 0x7a69 = 31337 (chaîne de test type Anvil)
-  ```
+    ```bash
+    curl -X POST <RPC_URL> -H "Content-Type: application/json" \
+      -d '{"jsonrpc":"2.0","method":"eth_chainId","params":[],"id":1}'
+    # → 0x7a69 = 31337 (chaîne de test type Anvil)
+    ```
 - MetaMask : ajouter le réseau custom (RPC_URL, Chain ID 31337, symbole ETH), importer la PRIVKEY → ~1 ETH.
 - Remix, environnement **Browser Extension** (Injected Provider MetaMask). ⚠️ Éviter WalletConnect (relaie mal la chaîne custom → Remix affiche 0 ETH).
 
 **Déploiement & exécution**
+
 - Compiler en Solidity **0.8.20**.
 - Deploy `Attack` avec `setup = SETUP_CONTRACT_ADDR`.
-- Dans *Deployed Contracts* → `attack()` → confirmer. Tout se joue en une transaction.
+- Dans _Deployed Contracts_ → `attack()` → confirmer. Tout se joue en une transaction.
 - Lanceur → bouton **Drapeau** → flag.
 
 ## 4. Exploit & preuves
@@ -128,15 +130,15 @@ contract Attack {
 
 **Chronologie de l'exploit**
 
-| # | Action | Effet |
-| --- | --- | --- |
-| 1 | `attack()` → `flashLoan(10 000)` | Pool envoie 10 000 NITE (50k→40k) |
-| 2 | `onFlashLoan` : `approve` + `liquidate(BORROWER)` | — |
-| 3 | `liquidate` : `transferFrom` 10 000 NITE → Pool | Pool revient à 50k ✅ |
-| 4 | `sendCollateralRelease` → `_deliver` → `releaseCollateral` | Vault envoie **5 ETH** (10→5) |
-| 5 | `receive()` → `retryDelivery()` → `_deliver` | `locked` pas décrémenté → Vault renvoie **5 ETH** (5→0) |
-| 6 | dépilage ; `flashLoan` vérifie balance ≥ before | 50k ≥ 50k ✅ pas de revert |
-| 7 | `isSolved()` | `vault.balance == 0` → **true** 🏁 |
+| #   | Action                                                     | Effet                                                   |
+| --- | ---------------------------------------------------------- | ------------------------------------------------------- |
+| 1   | `attack()` → `flashLoan(10 000)`                           | Pool envoie 10 000 NITE (50k→40k)                       |
+| 2   | `onFlashLoan` : `approve` + `liquidate(BORROWER)`          | —                                                       |
+| 3   | `liquidate` : `transferFrom` 10 000 NITE → Pool            | Pool revient à 50k ✅                                   |
+| 4   | `sendCollateralRelease` → `_deliver` → `releaseCollateral` | Vault envoie **5 ETH** (10→5)                           |
+| 5   | `receive()` → `retryDelivery()` → `_deliver`               | `locked` pas décrémenté → Vault renvoie **5 ETH** (5→0) |
+| 6   | dépilage ; `flashLoan` vérifie balance ≥ before            | 50k ≥ 50k ✅ pas de revert                              |
+| 7   | `isSolved()`                                               | `vault.balance == 0` → **true** 🏁                      |
 
 ## 5. Leçon à retenir
 
