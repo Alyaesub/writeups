@@ -9,14 +9,18 @@ Pendant un CTF en division **Human-Led (Low-LLM)** : les solves sont d'abord pos
 
 ## Index
 
-| CTF     | Date      | Challenge                             | Catégorie         | Lien      |
-| ------- | --------- | ------------------------------------- | ----------------- | --------- |
-| niteCTF | déc. 2026 | Think Outside The Box                 | Web               | _à venir_ |
-| niteCTF | déc. 2026 | Nitecoin                              | Web3 / Blockchain | _à venir_ |
-| niteCTF | déc. 2026 | AEGIS — Capture du lien               | _à préciser_      | _à venir_ |
-| niteCTF | déc. 2026 | AEGIS — Rejeu de la vulnérabilité     | _à préciser_      | _à venir_ |
-| niteCTF | déc. 2026 | Journal de bord — Source GPS injectée | _à préciser_      | _à venir_ |
+| CTF / Plateforme | Date      | Challenge                              | Catégorie           | Lien                                                      |
+| ---------------- | --------- | -------------------------------------- | ------------------- | --------------------------------------------------------- |
+| niteCTF          | déc. 2026 | Nitecoin                               | Web3 / Blockchain   | [→](./niteCTF-2026/nitecoin/)                             |
+| Root-Me — AEGIS  | déc. 2026 | Capture du lien                        | Réseau / MAVLink    | [→](./rootme-aegis/1-capture-du-lien/)                    |
+| Root-Me — AEGIS  | déc. 2026 | Investigation (journal de bord GPS)    | Forensics           | [→](./rootme-aegis/2-investigation/)                      |
+| Root-Me — AEGIS  | déc. 2026 | Localisation de la source              | RF                  | [→](./rootme-aegis/3-localisation-de-la-source/)          |
+| Root-Me — AEGIS  | déc. 2026 | Matériel abandonné                     | Reverse / Forensics | [→](./rootme-aegis/4-materiel-abandonne/)                 |
+| Root-Me — AEGIS  | déc. 2026 | Attribution Forensic                   | Forensics           | [→](./rootme-aegis/5-attribution-forensic/)               |
+| Root-Me — AEGIS  | déc. 2026 | Rejeu de la vulnérabilité              | Pentest             | [→](./rootme-aegis/6-rejeu-de-la-vulnerabilite/)          |
+| Zeroday Academy  | oct. 2026 | Travely (kill-chain SQLi → RCE → root) | Web / RCE / Privesc | [→](./zerodayacademy/travely/)                            |
+| ZeroDay Academy  | oct. 2026 | Mishandling of Exceptional Conditions  | Error leak → SQLi   | [→](./zerodayacademy/mishandling-exceptional-conditions/) |
 
 ## Catégories
 
-Web · Pwn · Reverse · Crypto · Forensics · OSINT · Réseau · Stégano · Misc
+Web · Pwn · Reverse · Crypto · Forensics · OSINT · Réseau · RF · Stégano · Misc
