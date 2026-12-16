@@ -19,8 +19,8 @@ Pendant un CTF en division **Human-Led (Low-LLM)** : les solves sont d'abord pos
 | Root-Me — AEGIS  | déc. 2026 | Attribution Forensic                   | Forensics              | [→](./rootme-aegis/5-attribution-forensic/)               |
 | Root-Me — AEGIS  | déc. 2026 | Rejeu de la vulnérabilité              | Pentest                | [→](./rootme-aegis/6-rejeu-de-la-vulnerabilite/)          |
 | Zeroday Academy  | oct. 2026 | Travely (kill-chain SQLi → RCE → root) | Web / RCE / Privesc    | [→](./zerodayacademy/travely/)                            |
-| ZeroDay Academy  | ded. 2026 | Mishandling of Exceptional Conditions  | Error leak → SQLi      | [→](./zerodayacademy/mishandling-exceptional-conditions/) |
-| ZeroDay Academy  | déc. 2026 | NextPay (chaîne SSRF → XXE → RCE)      | Web / SSRF / XXE / RCE | [→](./zerodayacademy/nexpay/)                             |
+| ZeroDay Academy  | dec. 2026 | Mishandling of Exceptional Conditions  | Error leak → SQLi      | [→](./zerodayacademy/mishandling-exceptional-conditions/) |
+| ZeroDay Academy  | déc. 2026 | NextPay (chaîne SSRF → XXE → RCE)      | Web / SSRF / XXE / RCE | [→](./zerodayacademy/nextpay/)                            |
 
 ## Catégories
 
